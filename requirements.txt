@@ -1,0 +1,44 @@
+# Consolidated Requirements
+# Combined from: requirements_nslogger.txt, requirements_trading_api_client.txt, requirements_trading_api.txt, requirements_algo_engine.txt
+
+# Core dependencies
+pandas>=3.0.0
+numpy>=2.4.1
+TA-Lib
+setuptools>=65.0
+
+# Web framework
+Flask>=3.1.2
+
+# HTTP and networking
+requests>=2.31.0
+urllib3>=2.6.3
+aiohttp==3.9.3
+certifi>=2026.1.4
+python-certifi-win32>=1.6.1
+
+# Configuration
+python-dotenv>=1.2.1
+
+# Trading APIs
+dhanhq>=2.0.2
+fyers-apiv3>=3.1.7
+
+# Google dependencies
+google>=3.0.0
+google-auth>=2.48.0
+googleapis-common-protos>=1.56.0
+protobuf>=6.33.4
+
+# Development tools
+pytest>=9.0.2
+black>=25.12.0
+flake8>=7.3.0
+mypy>=1.19.1
+
+# Documentation
+sphinx==8.2.3
+sphinx-rtd-theme>=3.1.0
+
+# Charting
+lightweight_charts

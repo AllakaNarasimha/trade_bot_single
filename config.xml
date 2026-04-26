@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<trading_api_config>
+    <!-- Dhan API Configuration -->
+    <dhan>
+        <!-- Method 1: Direct Token (24hr validity) -->
+        <client_id>2511093714</client_id>
+        <access_token>YeyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbkNvbnN1bWVyVHlwZSI6IlNFTEYiLCJwYXJ0bmVySWQiOiIiLCJkaGFuQ2xpZW50SWQiOiIyNTExMDkzNzE0Iiwid2ViaG9va1VybCI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImlzcyI6ImRoYW4iLCJleHAiOjE3NjUyOTEyMDl9.5IqPEzNxHNrFtrgX44M-p0REwKi8TP56u7EzBJrW3lreugTXkMNyp_ZT9_WdTh3wdG5YtWYnkZ3AKuVn7UFtKQ</access_token>
+        
+        <!-- Method 2: OAuth Flow (app_id + app_secret) -->
+        <!-- Uncomment below and comment access_token above to use OAuth -->
+        <app_id>038b2a68</app_id>
+        <app_secret>1306d8f1-a750-4939-bfdd-61471f13c516</app_secret>
+        <!-- <callback_url>http://localhost:8000/callback</callback_url> -->
+        
+        <base_url>https://api.dhan.co/v2</base_url>
+    </dhan>
+    
+    <!-- Fyers API Configuration -->
+    <fyers>
+        <app_id>VBYFHBIOSI-100</app_id>
+        <app_secret>28J3QQV0AV</app_secret>
+        <access_token></access_token>
+        <callback_url>http://localhost:8000</callback_url>
+        <response_type>code</response_type>
+        <state>state</state>
+        <grant_type>authorization_code</grant_type>
+        <base_url>https://api.fyers.in/api/v3</base_url>
+    </fyers>
+
+    <indMoney>
+        <base_url>https://api.indstocks.com</base_url>
+        <access_token>eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRJRCI6IkI1VUNYIiwiZXhwIjoxNzc2MDQzODAwLCJpYXQiOjE3NzU5OTIxNTIsImlzcyI6ImluZG1vbmV5IiwicGFydG5lcklEIjo1ODgxLCJ0b2tlbklEIjoxNTk3Nn0.8Dc8YFz-FHvlFdfHozXi437vM_mTQt7aiA8hOD-VBzzm07Cee4j7Hf2kP2O5iwmnl6gMCLwLsiTPuoCEZ7u3zg</access_token>    
+    </indMoney>
+    
+    <!-- General Settings -->
+    <settings>
+        <!-- Request timeout in seconds -->
+        <request_timeout>30</request_timeout>
+        
+        <!-- Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL -->
+        <log_level>INFO</log_level>
+        
+        <!-- Log file path -->
+        <log_file>trading_api.log</log_file>
+        
+        <!-- Price update interval in seconds -->
+        <price_update_interval>1</price_update_interval>
+        
+        <!-- Database URL (optional) -->
+        <database_url></database_url>
+
+        <!-- Token directory for storing authentication tokens -->
+        <token_dir>D:\OCCollector\install_monitor\.tokens</token_dir>
+    </settings>
+    
+    <!-- Option Chain Monitor API Configuration -->
+    <option_monitor>
+        <enabled>true</enabled>
+        <!-- API Server Settings -->
+        <api_host>0.0.0.0</api_host>
+        <api_port>5000</api_port>
+
+        
+        
+        <!-- Monitor Settings -->
+        <auto_start>true</auto_start>
+        <default_strikes>15</default_strikes>
+        <max_symbols>30</max_symbols>
+        
+        <!-- Option Chain Fetch Duration in seconds -->
+        <!-- Time to wait between each polling iteration -->
+        <option_chain_fetch_duration>1</option_chain_fetch_duration>
+        
+        <!-- Health Check Monitor Interval in seconds -->
+        <!-- How often to check if polling thread is still running -->
+        <!-- 300 = 5 minutes, 900 = 15 minutes -->
+        <health_check_interval>120</health_check_interval>
+        
+        <!-- CSV Export Settings -->
+        <!-- Enable/disable CSV export of option chain data -->
+        <csv_export_enabled>true</csv_export_enabled>
+        
+        <!-- Cutoff Timer Settings -->
+        <!-- Enable automatic shutdown at specified time -->
+        <cutoff_enabled>true</cutoff_enabled>
+        <!-- Cutoff time in 24-hour format -->
+        <cutoff_hour>8</cutoff_hour>
+        <cutoff_minute>35</cutoff_minute>
+        
+        <!-- Symbols to Monitor -->
+        <!-- poll_seconds: comma-separated list of seconds (0-59) to poll at -->
+        <!-- strikes: number of strikes to fetch (optional, defaults to default_strikes) -->
+        <symbols>
+            <symbol name="NSE:ZENTEC-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="BSE:SENSEX-INDEX" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NIFTY50-INDEX" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NIFTYBANK-INDEX" poll_seconds="0,30" strikes="15" />			
+			<symbol name="NSE:ICICIAMC-EQ"  poll_seconds="0,30" strikes="15"/>
+            <symbol name="NSE:HYUNDAI-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:GRAVITA-EQ" poll_seconds="0,30" strikes="15" />            
+            <symbol name="NSE:LTTS-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:INFY-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TCS-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TATACONSUM-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TATASTEEL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:CGPOWER-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NCC-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:BAJAJFINSV-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:BDL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:GRSE-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TORNTPHARM-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:WAAREEENER-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:COLPAL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:MAZDOCK-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:HAL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:COCHINSHIP-EQ" poll_seconds="0,30" strikes="15" />
+        </symbols>
+    </option_monitor>
+    
+    <!-- Historical Data Configuration -->
+    <historical_data>
+        <!-- Enable/disable historical data fetching -->
+        <enabled>true</enabled>
+        <!-- Number of days back to fetch historical data -->
+        <!-- backdays_start: skip this many recent days before starting fetch (0 = start from today) -->
+        <backdays_start>360</backdays_start>
+        <backdays>180</backdays>
+        <!-- Duration interval: 1, 2, 3, 5, 10, 15, 20, 30 (minutes) -->
+        <duration>1</duration>
+        <!-- Enable/disable CSV export of historical data -->
+        <csv_export_enabled>true</csv_export_enabled>
+        <!-- Symbols to fetch historical data for -->
+        <symbols>
+            <symbol name="NSE:ZENTEC-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="BSE:SENSEX-INDEX" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NIFTY50-INDEX" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NIFTYBANK-INDEX" poll_seconds="0,30" strikes="15" />			
+			<symbol name="NSE:ICICIAMC-EQ"  poll_seconds="0,30" strikes="15"/>
+            <symbol name="NSE:HYUNDAI-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:GRAVITA-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:LTTS-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:INFY-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TCS-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TATACONSUM-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TATASTEEL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:CGPOWER-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NCC-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:BAJAJFINSV-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:BDL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:GRSE-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TORNTPHARM-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:WAAREEENER-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:COLPAL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:MAZDOCK-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:HAL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:COCHINSHIP-EQ" poll_seconds="0,30" strikes="15" />
+        </symbols>
+    </historical_data>
+    
+    <!-- Option Chain Historical Data Configuration -->
+    <option_chain_history>
+        <!-- Enable/disable option chain historical data fetching -->
+        <enabled>true</enabled>
+        <!-- Number of days back to fetch option chain historical data -->
+        <!-- backdays_start: skip this many recent days before starting fetch (0 = start from today) -->
+        <!-- For options: use recent data (contracts expire, so can't fetch too old data) -->
+        <backdays_start>1</backdays_start>
+        <backdays>30</backdays>
+        <!-- Duration interval: 1, 5, 15, 30, 60 (minutes) -->
+        <resolution>5</resolution>
+        <!-- Number of strikes to fetch (around ATM) -->
+        <num_strikes>10</num_strikes>
+        <!-- Option type: BOTH, CE, or PE -->
+        <option_type>BOTH</option_type>
+        <!-- Auto-insert into database -->
+        <auto_insert>true</auto_insert>
+        <!-- Underlying symbols to fetch option chain history for -->
+        <underlyings>
+            <underlying name="BANKNIFTY" />
+            <underlying name="NIFTY" />
+        </underlyings>
+    </option_chain_history>
+    
+    <!-- Live Data (Real-time Prices) Configuration -->
+    <live_data>
+        <!-- Enable/disable live price streaming -->
+        <enabled>true</enabled>
+        <!-- Symbols to stream live prices for -->
+        <csv_export_enabled>true</csv_export_enabled>
+        <symbols>
+            <symbol name="NSE:ZENTEC-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="BSE:SENSEX-INDEX" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NIFTY50-INDEX" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NIFTYBANK-INDEX" poll_seconds="0,30" strikes="15" />			
+			<symbol name="NSE:ICICIAMC-EQ"  poll_seconds="0,30" strikes="15"/>
+            <symbol name="NSE:HYUNDAI-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:GRAVITA-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:LTTS-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:INFY-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TCS-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TATACONSUM-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TATASTEEL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:CGPOWER-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:NCC-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:BAJAJFINSV-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:BDL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:GRSE-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:TORNTPHARM-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:WAAREEENER-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:COLPAL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:MAZDOCK-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:HAL-EQ" poll_seconds="0,30" strikes="15" />
+            <symbol name="NSE:COCHINSHIP-EQ" poll_seconds="0,30" strikes="15" />
+        </symbols>
+    </live_data>
+
+     <!-- General Settings -->
+    <settings>
+        <!-- Request timeout in seconds -->
+        <request_timeout>30</request_timeout>
+        
+        <!-- Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL -->
+        <log_level>INFO</log_level>
+        
+        <!-- Log file path -->
+        <log_file>trading_api.log</log_file>
+        
+        <!-- Price update interval in seconds -->
+        <price_update_interval>1</price_update_interval>
+        
+        <!-- Database URL (optional) -->
+        <database_url></database_url>
+        
+        <!-- Token directory for storing authentication tokens -->
+        <token_dir>D:\OCCollector\install_monitor\.tokens</token_dir>
+    </settings>
+    
+    <!-- Retry Manager Configuration -->
+    <retry>
+        <!-- Cutoff time for retries (HH:MM format, 24-hour) - when to stop retrying -->
+        <!-- Default: 15:40 (3:40 PM IST) - Market close time -->
+        <cutoff_time>15:40</cutoff_time>
+        
+        <!-- Market open time (HH:MM format, 24-hour) -->
+        <!-- Default: 09:15 (9:15 AM IST) -->
+        <market_open_time>09:15</market_open_time>
+        
+        <!-- Market close time (HH:MM format, 24-hour) -->
+        <!-- Default: 15:30 (3:30 PM IST) -->
+        <market_close_time>15:30</market_close_time>
+        
+        <!-- Number of initial fast retry attempts -->
+        <!-- Default: 3 -->
+        <initial_retry_count>3</initial_retry_count>
+        
+        <!-- Delays for initial retries (comma-separated seconds) -->
+        <!-- Default: 1,2,4 (1 second, 2 seconds, 4 seconds) -->
+        <initial_retry_delays>1,2,4</initial_retry_delays>
+        
+        <!-- Interval between persistent retries (seconds) -->
+        <!-- Default: 1 -->
+        <persistent_retry_interval>1</persistent_retry_interval>
+        
+        <!-- Enable retry operations logging -->
+        <!-- Default: true -->
+        <enable_retry_logging>true</enable_retry_logging>
+
+        <idle_timeout>120</idle_timeout>
+        
+        <!-- Log directory for retry operations -->
+        <!-- Default: logs -->
+        <logs_dir>logs</logs_dir>
+        
+        <!-- WebSocket idle timeout in seconds -->
+        <web_socket_idle_timeout>30</web_socket_idle_timeout>
+        
+        <!-- Timeout during critical market open (9:13-9:17) in seconds -->
+        <critical_period_timeout>30</critical_period_timeout>
+        
+        <!-- Timeout if no message received for 2 minutes -->
+        <message_timeout>120</message_timeout>
+        
+        <!-- Idle check interval in seconds -->
+        <check_interval>5</check_interval>
+        
+        <!-- Initial retry delay in seconds -->
+        <base_retry_delay>2</base_retry_delay>
+        
+        <!-- Maximum retry delay in seconds -->
+        <max_retry_delay>60</max_retry_delay>
+
+        <!-- 60 seconds for offline market idle time in seconds -->
+        <offline_market_idle_time>60</offline_market_idle_time>
+    </retry>
+
+    <!-- Database and Symbol Configuration -->
+    <db_dir>apr2026</db_dir>
+    <db_file>18apr26_BAJAJFINSV-EQ.db</db_file>
+    <symbol>BAJAJFINSV</symbol>
+    <underlying>BAJAJFINSV</underlying>
+    <segment>INDICES</segment>
+    <instrument_type>EQ</instrument_type>
+    <exchange>NSE</exchange>
+
+    <!-- Strategy Configuration -->
+    <!-- Set active_strategy to the strategy_name you want to run -->
+    <active_strategy>ORB</active_strategy>
+    
+    <strategies>
+        <strategy>
+            <strategy_name>EMA</strategy_name>
+            <strategy_params>
+                <fast_period>9</fast_period>
+                <slow_period>21</slow_period>
+                <trend_period>200</trend_period>
+                <candle_granularity>5m</candle_granularity>
+                <stop_loss_pct>0.1</stop_loss_pct>
+                <trailing_trigger_pct>0.2</trailing_trigger_pct>
+                <trailing_step_pct>0.1</trailing_step_pct>
+                <trade_start_time>09:30</trade_start_time>
+                <trade_end_time>13:00</trade_end_time>
+                <additional_indicators>
+                    <multi_indicator>
+                        <name>EMA</name>
+                        <params>
+                            <param>
+                                <period>9</period>
+                                <color>yellow</color>
+                            </param>
+                            <param>
+                                <period>21</period>
+                                <color>green</color>
+                            </param>
+                            <param>
+                                <period>200</period>
+                                <color>white</color>
+                            </param>
+                        </params>
+                    </multi_indicator>
+                </additional_indicators>
+            </strategy_params>
+        </strategy>
+        
+        <strategy>
+            <strategy_name>SUPERTREND_RSI</strategy_name>
+            <strategy_params>
+                <st_period>10</st_period>
+                <st_multiplier>3.0</st_multiplier>
+                <rsi_period>14</rsi_period>
+                <rsi_oversold>40</rsi_oversold>
+                <rsi_overbought>60</rsi_overbought>
+                <candle_granularity>5m</candle_granularity>
+                <stop_loss_atr_mult>1.5</stop_loss_atr_mult>
+                <stop_loss_pct>1.0</stop_loss_pct>
+                <use_trailing_stop>true</use_trailing_stop>
+                <trailing_atr_mult>2.0</trailing_atr_mult>
+                <trade_start_time>09:30</trade_start_time>
+                <trade_end_time>14:30</trade_end_time>
+                <additional_indicators>
+                    <multi_indicator>
+                        <name>SUPERTREND</name>
+                        <params>
+                            <param>
+                                <period>10</period>
+                                <multiplier>3.0</multiplier>
+                                <color>cyan</color>
+                            </param>
+                        </params>
+                    </multi_indicator>
+                    <multi_indicator>
+                        <name>RSI</name>
+                        <params>
+                            <param>
+                                <period>14</period>
+                                <color>purple</color>
+                                <overbought>60</overbought>
+                                <oversold>40</oversold>
+                            </param>
+                        </params>
+                    </multi_indicator>
+                </additional_indicators>
+            </strategy_params>
+        </strategy>
+        
+        <strategy>
+            <strategy_name>ORB</strategy_name>
+            <strategy_params>
+                <range_minutes>15</range_minutes>
+                <max_trades_per_day>3</max_trades_per_day>
+                <candle_granularity>5m</candle_granularity>
+                <stop_loss_pct>0.1</stop_loss_pct>
+                <trailing_stop_pct>0.2</trailing_stop_pct>
+                <target_pct></target_pct>
+                <require_boundary_touch>true</require_boundary_touch>
+                <additional_indicators>
+                    <indicator>
+                        <name>RSI</name>
+                        <params>
+                            <param>
+                                <period>14</period>
+                                <color>purple</color>
+                            </param>
+                        </params>
+                    </indicator>
+                    <multi_indicator>
+                        <name>EMA</name>
+                        <params>
+                            <param>
+                                <period>21</period>
+                                <color>green</color>
+                            </param>
+                            <param>
+                                <period>50</period>
+                                <color>purple</color>
+                            </param>
+                            <param>
+                                <period>200</period>
+                                <color>white</color>
+                            </param>
+                        </params>
+                    </multi_indicator>
+                </additional_indicators>
+            </strategy_params>
+        </strategy>
+    </strategies>
+
+    <!-- Data Configuration -->
+    <data_mode>historical</data_mode>
+    <use_multi_db>false</use_multi_db>
+    <start_time>09:15</start_time>
+    <end_time>15:00</end_time>
+    <preprocessing_days>3</preprocessing_days>
+    <expiry_index>0</expiry_index>
+
+    <!-- Trading Configuration -->
+    <pl_percent>0.5</pl_percent>
+    <initialization_periods>0</initialization_periods>
+    <live>false</live>
+
+    <!-- Output Configuration -->
+    <trades_csv>output/SYMBOL_STRATEGY.csv</trades_csv>
+    <export_csv>output/SYMBOL_STRATEGY_prices_5_tv.html</export_csv>
+
+    <!-- Candle Configuration -->
+    <candle_freq>5min</candle_freq>
+
+    <!-- Chart Configuration -->
+    <chart_library>tv</chart_library>
+    <tv_autoupdate>false</tv_autoupdate>
+    <tv_update_every>1</tv_update_every>
+    <tv_refresh_seconds>3</tv_refresh_seconds>
+    <tv_auto_open>true</tv_auto_open>
+    <tv_pl_multiline>true</tv_pl_multiline>
+    <tv_pl_color_scale>true</tv_pl_color_scale>
+    <tv_pl_padding>1</tv_pl_padding>
+    <show_pl_line>true</show_pl_line>
+    <pl_line_hover_only>true</pl_line_hover_only>
+    <tv_pl_separate_panel>true</tv_pl_separate_panel>
+    <tv_volume_ratio>0.25</tv_volume_ratio>
+    <volume_mode>tick_count</volume_mode>
+</trading_api_config>
